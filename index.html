@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poko Music Player</title>
+    <meta name="description"
+        content="Poko — Your offline-first music player. Upload, discover and enjoy music anywhere.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Local fallback to avoid CDN hangs -->
+    <script src="localforage.js"></script>
+</head>
+
+<body>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-headphones-simple"></i> Africabeats Market
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="nav-btn active" data-target="discover"><a href="#"><i class="fa-solid fa-house"></i>
+                            <span>Home</span></a></li>
+                    <li class="nav-btn" data-target="search-tab"><a href="#"><i
+                                class="fa-solid fa-magnifying-glass"></i> <span>Search</span></a></li>
+                    <li class="nav-btn" data-target="playlists-tab"><a href="#"><i class="fa-solid fa-list-ul"></i>
+                            <span>Playlists</span></a></li>
+                    <li class="nav-btn" data-target="community-tab"><a href="#"><i class="fa-solid fa-users"></i>
+                            <span>Community</span></a></li>
+                    <li class="nav-btn" data-target="library-tab"><a href="#"><i class="fa-solid fa-bookmark"></i>
+                            <span>My Library</span></a></li>
+                </ul>
+            </nav>
+            <nav class="nav-menu actions">
+                <ul>
+                    <li id="upload-btn"><a href="#"><i class="fa-solid fa-plus-square"></i> Upload Music</a></li>
+                    <li class="nav-btn" data-target="liked-tab"><a href="#"><i class="fa-solid fa-heart"></i> Liked
+                            Songs</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="nav-arrows">
+                    <button class="arrow-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="arrow-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div id="server-status" class="server-status" title="Server Status: Checking...">
+                    <i class="fa-solid fa-circle"></i> Server: <span id="status-text">Checking...</span>
+                </div>
+                <div class="auth-section" id="auth-section">
+                    <button class="icon-btn" id="theme-toggle" style="margin-right: 16px;" title="Toggle Theme"><i
+                            class="fa-solid fa-moon"></i></button>
+                    <button class="btn btn-outline" id="signup-btn">Sign up</button>
+                    <button class="btn btn-primary" id="login-btn">Log in</button>
+                </div>
+            </header>
+
+            <div class="dashboard">
+
+                <div id="discover-tab" class="tab-content active">
+                    <div class="discover-header">
+                        <h3 class="section-title">Trending Now</h3>
+                        <button class="btn btn-primary"
+                            onclick="document.getElementById('upload-modal').classList.remove('hidden')"
+                            style="padding:10px 24px; font-size:14px;">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Upload to Global
+                        </button>
+                    </div>
+                    <div class="horizontal-scroll">
+                        <div class="discover-card"><img
+                                src="https://images.unsplash.com/photo-1493225457124-a1a2a5f5f9af?w=500&auto=format&fit=crop&q=60"
+                                alt="Trending 1" loading="lazy">
+                            <h4>Afro Vibes</h4>
+                            <p>Global</p>
+                        </div>
+                        <div class="discover-card"><img
+                                src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&auto=format&fit=crop&q=60"
+                                alt="Trending 2" loading="lazy">
+                            <h4>Chillwave</h4>
+                            <p>Lo-Fi</p>
+                        </div>
+                        <div class="discover-card">
+                            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=cover"
+                                alt="Trending" loading="lazy">
+                            <h4>Trending Globally</h4>
+                            <p>What's hot right now</p>
+                        </div>
+                        <div class="discover-card">
+                            <img src="https://images.unsplash.com/photo-1493225255756-d9584f8606e9?w=300&h=300&fit=cover"
+                                alt="New" loading="lazy">
+                            <h4>New Releases</h4>
+                            <p>Fresh tracks daily</p>
+                        </div>
+                        <div class="discover-card">
+                            <img src="https://images.unsplash.com/photo-1459749411177-042180ce6772?w=300&h=300&fit=cover"
+                                alt="Vibes" loading="lazy">
+                            <h4>Mood & Vibes</h4>
+                            <p>Perfect for your day</p>
+                        </div>
+                    </div>
+                    <h3 class="section-title" style="margin-top:32px;">New Releases</h3>
+                    <div class="horizontal-scroll">
+                        <div class="discover-card"><img
+                                src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=500&auto=format&fit=crop&q=60"
+                                alt="New 1" loading="lazy">
+                            <h4>Symphony</h4>
+                            <p>Orchestral</p>
+                        </div>
+                        <div class="discover-card"><img
+                                src="https://images.unsplash.com/photo-1516280440502-869d300e84b5?w=500&auto=format&fit=crop&q=60"
+                                alt="New 2" loading="lazy">
+                            <h4>Festival</h4>
+                            <p>Electronic</p>
+                        </div>
+                        <div class="discover-card"><img
+                                src="https://images.unsplash.com/photo-1520166012956-add9ba0ee12f?w=500&auto=format&fit=crop&q=60"
+                                alt="New 3" loading="lazy">
+                            <h4>Focus</h4>
+                            <p>Ambient</p>
+                        </div>
+                        <div class="discover-card"><img
+                                src="https://images.unsplash.com/photo-1598387993441-a364f854c3e1?w=500&auto=format&fit=crop&q=60"
+                                alt="New 4" loading="lazy">
+                            <h4>Soul Deep</h4>
+                            <p>R&amp;B</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Community Tab -->
+                <section id="community-tab" class="tab-content hidden">
+                    <h2 class="section-title">Global Community</h2>
+                    <p class="section-subtitle"
+                        style="color:var(--text-subdued); margin-top:-10px; margin-bottom:20px;">See who else is
+                        listening on Poko</p>
+                    <div id="community-list" class="community-grid">
+                        <!-- Users injected here -->
+                    </div>
+                </section>
+
+                <!-- Library Tab -->
+                <div id="library-tab" class="tab-content hidden">
+                    <h3 class="section-title" style="margin-bottom:16px;">Global Music Library</h3>
+                    <div class="track-list" id="main-track-grid"></div>
+                </div>
+
+                <!-- Search Tab -->
+                <div id="search-tab" class="tab-content hidden">
+                    <h3 class="section-title" style="margin-bottom:16px;">Search Library</h3>
+                    <div style="margin-bottom: 24px;">
+                        <input type="text" id="search-input" placeholder="Search for songs or artists..."
+                            class="search-field">
+                    </div>
+                    <div class="track-list" id="search-results-grid">
+                        <p class="empty-msg" id="search-initial-msg">Type a song or artist to begin searching.</p>
+                    </div>
+                </div>
+
+                <!-- Liked Tab -->
+                <div id="liked-tab" class="tab-content hidden">
+                    <h3 class="section-title" style="margin-bottom:16px;">Liked Songs</h3>
+                    <div class="track-list" id="liked-results-grid">
+                        <p class="empty-msg" id="liked-initial-msg">You haven't liked any songs yet.</p>
+                    </div>
+                </div>
+
+                <!-- Playlists Tab -->
+                <div id="playlists-tab" class="tab-content hidden">
+                    <div class="playlist-tab-header">
+                        <h3 class="section-title">My Playlists</h3>
+                        <button class="btn btn-primary create-pl-btn" id="create-playlist-btn"><i
+                                class="fa-solid fa-plus"></i> New Playlist</button>
+                    </div>
+                    <div id="playlists-grid" class="playlists-grid">
+                        <p class="empty-msg" id="playlists-empty-msg">No playlists yet. Create one!</p>
+                    </div>
+                </div>
+
+                <!-- Playlist Detail Tab -->
+                <div id="playlist-detail-tab" class="tab-content hidden">
+                    <div class="playlist-detail-header">
+                        <button class="btn-back" id="back-to-playlists"><i class="fa-solid fa-arrow-left"></i>
+                            Playlists</button>
+                        <div class="playlist-detail-meta">
+                            <div class="playlist-detail-cover"><i class="fa-solid fa-music"></i></div>
+                            <div>
+                                <p class="playlist-label">Playlist</p>
+                                <h2 id="playlist-detail-name">My Playlist</h2>
+                                <p id="playlist-detail-count" style="color:var(--text-subdued);margin-top:4px;"></p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="play-all-playlist-btn"
+                            style="margin-top:16px;padding:12px 28px;font-size:14px;">
+                            <i class="fa-solid fa-play"></i> Play All
+                        </button>
+                    </div>
+                    <div class="track-list" id="playlist-detail-tracks"></div>
+                </div>
+
+            </div><!-- /dashboard -->
+
+            <!-- Upload Modal -->
+            <div id="upload-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h2>Upload a Track</h2>
+                    <form id="upload-form">
+                        <div class="form-group"><label for="song-title">Song Title</label><input type="text"
+                                id="song-title" required></div>
+                        <div class="form-group"><label for="artist-name">Artist</label><input type="text"
+                                id="artist-name" required></div>
+                        <div class="form-group"><label for="audio-file">Audio File (MP3)</label><input type="file"
+                                id="audio-file" accept="audio/mp3,audio/mpeg" required></div>
+                        <div class="form-group"><label for="cover-file">Cover Image (Optional)</label><input type="file"
+                                id="cover-file" accept="image/*"></div>
+                        <button type="submit" class="btn btn-primary w-100">Upload Track</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Login Modal -->
+            <div id="login-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn login-close">&times;</span>
+                    <h2>Log In</h2>
+                    <form id="login-form">
+                        <div class="form-group"><label for="email">Email</label><input type="email" id="email" required>
+                        </div>
+                        <div class="form-group"><label for="password">Password</label><input type="password"
+                                id="password" required></div>
+                        <button type="submit" class="btn btn-primary w-100">Log In</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Create Playlist Modal -->
+            <div id="create-playlist-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h2>New Playlist</h2>
+                    <form id="create-playlist-form">
+                        <div class="form-group"><label for="playlist-name">Playlist Name</label><input type="text"
+                                id="playlist-name" placeholder="My Awesome Playlist" required></div>
+                        <button type="submit" class="btn btn-primary w-100">Create Playlist</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Add to Playlist Modal -->
+            <div id="add-to-playlist-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h2>Add to Playlist</h2>
+                    <div id="add-to-playlist-list" class="playlist-picker-list"></div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Now Playing Full-Screen Overlay -->
+    <div id="now-playing-screen" class="now-playing-screen hidden">
+        <div class="np-bg" id="np-background"></div>
+        <div class="np-backdrop"></div>
+        <div class="np-content">
+            <button class="np-close-btn" id="np-close-btn"><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="np-artwork-wrap">
+                <img id="np-cover" src="" alt="Album Art" class="np-artwork">
+            </div>
+            <div class="np-info">
+                <div class="np-title-row">
+                    <div class="np-text">
+                        <h2 id="np-title">Track Title</h2>
+                        <p id="np-artist">Artist Name</p>
+                    </div>
+                    <button class="icon-btn np-like-btn" id="np-like-btn"><i class="fa-regular fa-heart"></i></button>
+                </div>
+                <div class="np-progress-wrap">
+                    <input type="range" id="np-progress-bar" min="0" max="100" value="0">
+                    <div class="np-time-row">
+                        <span id="np-current-time">0:00</span>
+                        <span id="np-total-time">0:00</span>
+                    </div>
+                </div>
+                <div class="np-controls">
+                    <button class="icon-btn np-ctrl-btn" id="np-shuffle-btn"><i
+                            class="fa-solid fa-shuffle"></i></button>
+                    <button class="icon-btn np-ctrl-btn" id="np-prev-btn"><i
+                            class="fa-solid fa-backward-step"></i></button>
+                    <button class="np-play-circle" id="np-play-btn"><i class="fa-solid fa-play"></i></button>
+                    <button class="icon-btn np-ctrl-btn" id="np-next-btn"><i
+                            class="fa-solid fa-forward-step"></i></button>
+                    <button class="icon-btn np-ctrl-btn" id="np-repeat-btn"><i class="fa-solid fa-repeat"></i></button>
+                </div>
+                <div class="np-volume-row">
+                    <i class="fa-solid fa-volume-low" style="color:var(--text-subdued)"></i>
+                    <input type="range" id="np-volume-bar" min="0" max="100" value="100">
+                    <i class="fa-solid fa-volume-high" style="color:var(--text-subdued)"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Bottom Player -->
+    <footer class="player-bar">
+        <audio id="audio-player" src="" crossorigin="anonymous" preload="none"></audio>
+
+        <div class="now-playing">
+            <div class="track-img" id="player-cover-btn" title="Open Now Playing">
+                <img id="current-cover"
+                    src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=60"
+                    alt="Cover">
+            </div>
+            <div class="track-info">
+                <h4 id="current-title">Select a track</h4>
+                <p id="current-artist">-</p>
+            </div>
+            <button class="icon-btn like-btn" id="player-like-btn"><i class="fa-regular fa-heart"></i></button>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <button class="icon-btn" id="shuffle-btn" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="icon-btn" id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-circle" id="main-play-btn"><i class="fa-solid fa-play"></i></button>
+                <button class="icon-btn" id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="icon-btn repeat-btn-wrap" id="repeat-btn" title="Repeat"><i
+                        class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="playback-bar">
+                <span id="current-time" class="time">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="total-time" class="time">0:00</span>
+            </div>
+            <canvas id="visualizer-canvas"></canvas>
+        </div>
+
+        <div class="extra-controls">
+            <button class="icon-btn" id="open-np-btn" title="Now Playing"><i
+                    class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+            <div class="volume-bar">
+                <i class="fa-solid fa-volume-high"></i>
+                <input type="range" id="volume-bar" min="0" max="100" value="100">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <ul>
+            <li class="nav-btn" data-target="discover"><i class="fa-solid fa-house"></i><span>Home</span></li>
+            <li class="nav-btn" data-target="search-tab"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span>
+            </li>
+            <li class="nav-btn" id="mobile-upload-btn"><i class="fa-solid fa-circle-plus"
+                    style="color:var(--primary); font-size:28px;"></i><span>Upload</span></li>
+            <li class="nav-btn" data-target="playlists-tab"><i class="fa-solid fa-list-ul"></i><span>Playlists</span>
+            </li>
+            <li class="nav-btn" data-target="community-tab"><i class="fa-solid fa-users"></i><span>Community</span></li>
+            <li class="nav-btn" data-target="library-tab" id="nav-library-btn"><i class="fa-solid fa-user"></i><span>My
+                    Library</span></li>
+        </ul>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
