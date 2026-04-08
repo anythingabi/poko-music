@@ -187,7 +187,6 @@ function updateAuthState() {
                 <button class="btn btn-outline" id="logout-btn">Log Out</button>
             </div>
         `;
-        document.getElementById('logout-btn').onclick = logout;
         if (uploadBtn) uploadBtn.style.display = 'block';
     } else {
         authSection.innerHTML = `
